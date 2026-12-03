@@ -3,84 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore a sample week in The Space, a workforce operations workspace by Foundation Tech.">
-  <meta name="theme-color" content="#f6f7f2">
-  <title>The Space | Foundation Tech</title>
+  <meta name="description" content="Explore The Space, a workforce operations portfolio demo with fictional data.">
+  <meta name="theme-color" content="#f5f2f9">
+  <title>The Space · Workspace demo</title>
   <link rel="stylesheet" href="styles.css">
-  <script defer src="demo.js"></script>
+  <link rel="stylesheet" href="operations.css">
+  <link rel="stylesheet" href="people.css">
+  <link rel="stylesheet" href="reporting.css">
+  <script type="module" src="demo.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#workspace">Skip to workspace</a>
-  <header class="masthead">
-    <a class="brand" href="index.html" aria-label="Foundation Tech portfolio demo">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>Foundation Tech</span>
-    </a>
-    <span class="demo-label"><span aria-hidden="true"></span> Interactive demo</span>
-  </header>
-  <main class="stage" id="workspace">
-    <div class="shell">
-      <aside class="sidebar" aria-label="Workspace navigation">
-        <div class="wordmark">The Space<span>.</span></div>
-        <nav aria-label="Workspace views">
-          <button type="button" class="nav-item" data-view="schedule" aria-current="page">
-            <span aria-hidden="true" class="nav-icon calendar-icon"></span> Schedule
-          </button>
-          <button type="button" class="nav-item" data-view="roster">
-            <span aria-hidden="true" class="nav-icon roster-icon"></span> Daily roster
-          </button>
-        </nav>
-        <div class="sample-note">
-          <span class="sample-dot" aria-hidden="true"></span>
-          <div><strong>Sample workspace</strong><br>Fictional staff and shifts</div>
-        </div>
-      </aside>
-
-      <section class="workspace" aria-labelledby="view-title">
-        <header class="view-heading">
-          <div>
-            <h1 id="view-title">Schedule</h1>
-            <p id="view-description">Review coverage and see what’s on the published week.</p>
-          </div>
-          <span class="published"><span aria-hidden="true"></span> Published</span>
-        </header>
-
-        <form class="toolbar" aria-label="Schedule filters" onsubmit="return false">
-          <div class="period" aria-label="Week navigation">
-            <button type="button" class="period-button" id="previous-week" aria-label="Previous week">‹</button>
-            <span id="period-label" aria-live="polite"></span>
-            <button type="button" class="period-button" id="next-week" aria-label="Next week">›</button>
-          </div>
-          <label class="filter">Location
-            <select id="location">
-              <option value="harbor">Harbor</option>
-              <option value="maple">Maple</option>
-              <option value="cedar">Cedar</option>
-            </select>
-          </label>
-          <label class="filter day-filter" id="day-control" hidden>Day
-            <select id="roster-day"></select>
-          </label>
-        </form>
-
-        <div class="stats" id="summary" aria-live="polite"></div>
-        <section class="panel" aria-label="Assignments" id="assignments"></section>
-      </section>
-    </div>
-    <footer class="footer">Portfolio project by Foundation Tech.</footer>
-  </main>
-
-  <dialog id="shift-details" aria-labelledby="shift-title">
-    <div class="dialog-inner">
-      <header class="dialog-heading">
-        <div>
-          <p class="dialog-kicker">Scheduled shift</p>
-          <h2 id="shift-title"></h2>
-        </div>
-        <button class="close-button" id="close-details" type="button" aria-label="Close shift details">×</button>
-      </header>
-      <dl id="shift-facts"></dl>
-    </div>
-  </dialog>
+  <a class="skip" href="#main-content">Skip to workspace</a>
+  <div id="app"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p>Enable JavaScript to explore the interactive workspace demo.</p></noscript>
 </body>
 </html>

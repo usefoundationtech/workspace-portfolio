@@ -1,30 +1,25 @@
 # The Space
 
-The Space is a workforce operations app I built under Foundation Tech. It brings weekly schedules, daily rosters, staff communication, and end-of-day reporting into one workspace for multi-location teams.
+**[Open the interactive workspace demo](https://usefoundationtech.github.io/workspace-portfolio/)**
 
-[Open the interactive demo](https://usefoundationtech.github.io/workspace-portfolio/)
+I built The Space under Foundation Tech to bring scheduling, store operations, staff communications, employee documents, and end-of-day reporting into one workspace. Managers and staff work from the same operational records, with controls and visibility matched to their roles.
 
-## The problem
+## A walkthrough for reviewers
 
-Schedules can change several times between publication and the end of a shift. Staff need to see what changed, while managers need a reliable record of coverage and the work that still needs attention.
-
-## What I built
-
-| Workflow | How it works |
+| Area | Try this in the demo |
 | --- | --- |
-| Scheduling | Plan coverage by location, review changes, and publish a schedule staff can read. |
-| Daily operations | Carry published assignments into a daily roster for handoffs and end-of-day reporting. |
-| Staff documents | Apply role-based visibility to records and keep drafts separate from submitted documents. |
-| In-app assistance | Guide staff through app workflows and prepare eligible drafts for people to review and submit. |
+| Schedule and Daily Roster | Edit a shift in a private draft, review the change, publish it, and check the updated roster. Record a break or receive a delivery. |
+| Time Off and Daily Checklist | Submit a request, review pending requests as a Manager, and see how a store checklist follows the day’s work. |
+| Document Center and Employees | Toggle the Privacy Filter, inspect role-scoped records, and take a sample document through its own draft, review, and sign-off. |
+| EOD Reports and Staff Inbox | Submit a sample report and open the corresponding Inbox group. Compare sales against the goal and prior year, then flag a projection to track actuals. |
+| Roles and workspace navigation | Switch between Manager, Keyholder, and Staff. Explore Retail and Washers, search for a page, or ask Baxter for guidance. |
+| Forms, SOPs, and training | Fill a sample form, acknowledge a procedure, and mark a lesson complete. |
 
 ## Engineering decisions
 
-- **Enforce access on the server.** The browser uses permissions to show the right controls. The server checks the signed-in account’s access when reading or writing a record.
-- **Make writes safe to retry.** A stable operation ID lets a retry check the original result when a connection drops during a save.
-- **Design for a busy shift.** Keep schedules easy to scan, use clear status labels, and put daily changes beside the work they affect.
+- **Published operations share one source of truth.** Schedule edits stay in a draft until reviewed and published. The roster reads published assignments, so an unfinished edit cannot quietly change the floor plan.
+- **Track writes across unreliable connections.** The production app uses stable operation IDs and checks the original outcome on retry. Draft state and submitted records have separate lifecycles.
+- **Enforce access beyond the menu.** In production, server-side access checks protect reads and writes. Role, workspace, and document visibility affect the records and actions people can use.
+- **Build for frequent use.** Compact tables, explicit status labels, search, keyboard-accessible controls, and responsive layouts keep routine work close at hand. Shared workspace headers and accessibility settings apply across the app.
 
-## Try the demo
-
-Open `docs/index.html` in a browser. Change the location or week, open a shift, and switch to the daily roster to see the same assignments from a different view. The demo runs locally with plain HTML, CSS, and JavaScript.
-
-The public demo is a separate implementation with fictional staff, locations, and shifts. The production app is maintained separately.
+The portfolio demo is a standalone implementation with fictional staff, locations, documents, and sales figures. It runs in the browser and saves changes locally. Use **Settings → Reset demo** to start over. The production workspace is maintained separately.
