@@ -89,10 +89,10 @@ header.festive { margin-bottom: 11px; }
 .head-main h1 svg { color: var(--active-ink,#4b528b); }
 .head-main p { font-size: 11px; margin: 6px 0 0 28px; color: #50627d; }
 .head-tools { display: flex; gap: 6px; align-items: center; position: relative; z-index: 1; }
-.masthead .mascots { position: absolute; pointer-events: none; width: 109px; height: auto; bottom: 0; left: 50%; transform: translateX(-50%); }
+.masthead .mascots { position: absolute; pointer-events: none; width: 96px; height: auto; bottom: 2px; left: 50%; transform: translateX(-50%); }
 .mobile-toggle { display: none !important; }
-.christmas-wire { position: absolute; pointer-events: none; top: 100%; left: 0; right: 0; display: flex; justify-content: space-around; gap: 6px; overflow: hidden; height: 12px; background: radial-gradient(ellipse 31px 6px at 31px 0,transparent 81%,#547366 86%,#547366 92%,transparent 103%) 0 0 / 62px 8px repeat-x; }
-.christmas-wire i { position: relative; display: block; flex: 0 0 4px; height: 5px; margin-top: 4px; border-radius: 45% 45% 45% 45%; background: currentColor; color: #db5b78; box-shadow: 0 0 5px currentColor; transform: rotate(-9deg); animation: twinkle 3s var(--bulb-delay) ease-in-out infinite; }
+.christmas-wire { position: absolute; pointer-events: none; top: calc(100% + 1px); left: 0; right: 0; display: flex; justify-content: space-around; gap: 6px; overflow: hidden; height: 12px; background: radial-gradient(ellipse 31px 6px at 31px 0,transparent 81%,#547366 86%,#547366 92%,transparent 103%) 0 0 / 62px 8px repeat-x; }
+.christmas-wire i { position: relative; display: block; flex: 0 0 3px; height: 4px; margin-top: 4px; border-radius: 45% 45% 45% 45%; background: currentColor; color: #db5b78; box-shadow: 0 0 3px currentColor; transform: rotate(-9deg); animation: twinkle 3s var(--bulb-delay) ease-in-out infinite; }
 .christmas-wire i:nth-child(4n+2) { color: #d9ab4f; animation-duration: 4s; transform: rotate(7deg); }
 .christmas-wire i:nth-child(4n+3) { color: #4d9fce; animation-duration: 4.8s; }
 .christmas-wire i:nth-child(4n+4) { color: #55a579; animation-duration: 3.6s; transform: rotate(9deg); }
@@ -247,8 +247,8 @@ body.reduced .snowfall { display:none; }
   .head-main h1 { font-size:24px; }
   .head-main p { margin-left:5px; max-width:32ch; font-size:10px; }
   .masthead { align-items:flex-start !important; padding:11px 9px !important; }
-  .masthead .mascots { z-index:0; left:50%; width:72px; }
-  .masthead.festive { padding-bottom:31px !important; }
+  .masthead .mascots { z-index:0; left:50%; width:78px; }
+  .masthead.festive { padding-bottom:38px !important; }
   .head-tools { gap:3px; }
   .head-tools .baxter-open span { display:none; }
   .head-tools .icon-btn { width:28px; }

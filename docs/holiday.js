@@ -1,6 +1,6 @@
 // Original festive artwork for the portfolio’s fictional workspace.
 export function mascotMarkup() {
-  return '<img class="mascots" src="mascots.png" width="240" height="112" alt="" aria-hidden="true">';
+  return '<img class="mascots" src="holiday-mascots.png" width="288" height="144" alt="" aria-hidden="true">';
 }
 
 export function lightMarkup(count = 31) {
